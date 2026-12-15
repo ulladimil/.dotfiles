@@ -52,9 +52,55 @@ return {
   {
     'neovim/nvim-lspconfig',
     config = function()
+
+      vim.lsp.config('pylsp', {
+        before_init = function(_, config)
+          local plugins = config.settings.pylsp.plugins
+          local venv = config.root_dir .. '/.venv'
+
+          local python = venv .. '/bin/python'
+          if vim.uv.fs_stat(python) then
+            plugins.jedi.environment = python
+          end
+
+          local flake8 = venv .. '/bin/flake8'
+          if vim.uv.fs_stat(flake8) then
+            plugins.flake8.executable = flake8
+          end
+        end,
+
+        settings = {
+          pylsp = {
+            configurationSources = { 'flake8' },
+
+            plugins = {
+              jedi = {},
+              flake8 = {
+                enabled = true,
+              },
+              pyflakes = {
+                enabled = false,
+              },
+              pycodestyle = {
+                enabled = false,
+              },
+              mccabe = {
+                enabled = false,
+              },
+              autopep8 = {
+                enabled = false,
+              },
+              yapf = {
+                enabled = false,
+              },
+            },
+          },
+        },
+      })
+
       vim.lsp.enable({
         'lua_ls',
-        'pyright',
+        'pylsp',
         'ts_ls',
         'tailwindcss'
       })
@@ -98,6 +144,26 @@ return {
     name = "catppuccin",
     priority = 1000,
     config = function()
+      require("catppuccin").setup({
+        custom_highlights = function(colors)
+          local blend = require("catppuccin.utils.colors").blend
+          local highlights = {}
+          -- Меньше значение — менее заметный текст диагностик.
+          local opacity = 0.6
+          for severity, color in pairs({
+            Error = colors.red,
+            Warn = colors.yellow,
+            Info = colors.blue,
+            Hint = colors.teal,
+          }) do
+            highlights["DiagnosticVirtualText" .. severity] = {
+              fg = blend(color, colors.base, opacity),
+              bg = "NONE",
+            }
+          end
+          return highlights
+        end,
+      })
       vim.cmd.colorscheme "catppuccin"
     end
   },
@@ -148,8 +214,8 @@ return {
   },
 
   {
-    'akinsho/bufferline.nvim', 
-    version = "*", 
+    'akinsho/bufferline.nvim',
+    version = "*",
     dependencies = 'nvim-tree/nvim-web-devicons',
     config = function()
       require("bufferline").setup{

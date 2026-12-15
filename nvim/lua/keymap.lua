@@ -1,5 +1,6 @@
 vim.keymap.set("n", "<leader>,", "<CMD>Oil<CR>")
 
+
 -- LSP
 vim.keymap.set('n', 'K', vim.lsp.buf.hover, {})
 vim.keymap.set('n', 'gd', vim.lsp.buf.definition, {})
@@ -13,6 +14,7 @@ vim.keymap.set({ 'n', 'v' }, '<leader>fo', function()
     lsp_format = 'fallback'
   })
 end, { desc = 'Format file or selection' })
+
 
 -- FZF
 local fzf = require("fzf-lua")
@@ -35,6 +37,8 @@ vim.keymap.set('x', '<leader>/', function()
   comment.toggle.linewise(vim.fn.visualmode())
 end)
 
+
+vim.keymap.set('n', '<C-i>', '<C-i>', { noremap = true })
 
 -- Tabs
 vim.keymap.set('n', '<Tab>', '<CMD>BufferLineCycleNext<CR>', {})

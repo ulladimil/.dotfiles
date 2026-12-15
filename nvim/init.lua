@@ -6,7 +6,13 @@ vim.opt.termguicolors = true
 vim.opt.scrolloff = 6
 vim.opt.signcolumn = "yes"
 vim.opt.colorcolumn = "119"
-vim.opt.guicursor = "i:block"
+-- vim.opt.guicursor = "i:block"
+
+-- Текст диагностик рядом с проблемными строками
+vim.diagnostic.config({
+  virtual_text = true,
+  underline = false,
+})
 
 -- Настройки табов и отступов
 vim.opt.expandtab = true
