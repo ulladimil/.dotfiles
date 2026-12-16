@@ -1,4 +1,5 @@
-vim.keymap.set("n", "<leader>,", "<CMD>Oil<CR>")
+vim.keymap.set("n", "<leader>,", "<CMD>Neotree toggle reveal<CR>")
+vim.cmd([[cnoreabbrev <expr> oil getcmdtype() == ':' && getcmdline() == 'oil' ? 'Oil' : 'oil']])
 
 
 -- LSP

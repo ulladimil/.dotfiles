@@ -1,7 +1,25 @@
 return {
   {
+    "nvim-neo-tree/neo-tree.nvim",
+    branch = "v3.x",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "MunifTanjim/nui.nvim",
+      "nvim-tree/nvim-web-devicons",
+    },
+    opts = {
+      filesystem = {
+        hijack_netrw_behavior = "disabled",
+        filtered_items = {
+          visible = true,
+        },
+      },
+    },
+  },
+
+  {
     "stevearc/oil.nvim",
-    opts = {},
+    lazy = false,
     dependencies = {
       {"nvim-tree/nvim-web-devicons"},
       {
@@ -14,16 +32,13 @@ return {
         },
       },
     },
-    lazy = false,
     config = function()
       require("oil").setup({
         default_file_explorer = true,
         delete_to_trash = true,
         skip_confirm_for_simple_edits = true,
         keymaps = {
-          ["l"] = "actions.select",
           ["t"] = { "actions.select", opts = { tab = true } },
-          ["h"] = "actions.parent",
           ["z"] = "actions.open_cwd",
           ["gy"] = { "actions.yank_entry", opts = { modify = ":." } }
         },
